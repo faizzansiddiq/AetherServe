@@ -1,0 +1,89 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aetherserve"
+version = "0.1.0"
+description = "An observability and operations layer for Model Context Protocol (MCP) servers: metrics, health checks, rate limiting, and lifecycle hooks."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Faizan Siddiq" }]
+maintainers = [{ name = "Faizan Siddiq" }]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "observability",
+    "metrics",
+    "rate-limiting",
+    "health-checks",
+    "ai-agent",
+    "llm-tools",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Monitoring",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+
+dependencies = [
+    "mcp>=1.6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=5.0",
+    "mypy>=1.10",
+    "ruff>=0.6",
+]
+examples = [
+    "starlette>=0.37",
+    "uvicorn>=0.30",
+]
+
+[project.urls]
+Homepage = "https://github.com/faizansiddiq/aetherserve"
+Repository = "https://github.com/faizansiddiq/aetherserve"
+Issues = "https://github.com/faizansiddiq/aetherserve/issues"
+Changelog = "https://github.com/faizansiddiq/aetherserve/blob/main/CHANGELOG.md"
+
+[project.scripts]
+aetherserve = "aetherserve.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aetherserve"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.mypy]
+python_version = "3.10"
+packages = ["aetherserve"]
+strict = true
+warn_unused_ignores = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.coverage.run]
+source = ["aetherserve"]
+branch = true
